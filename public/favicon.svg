@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcf70"/>
+      <stop offset=".55" stop-color="#ffb020"/>
+      <stop offset="1" stop-color="#e4572e"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9" fill="#120e0b"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="7.5" fill="url(#g)"/>
+  <!-- M and P share the middle stem -->
+  <path d="M6.5 24V9l6.5 8.5L19.5 9v15M19.5 9h3.2a4.6 4.6 0 0 1 0 9.2h-3.2" fill="none" stroke="#120e0b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="25.6" cy="23.6" r="2.2" fill="#120e0b"/>
+</svg>

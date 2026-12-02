@@ -1,0 +1,145 @@
+// Detail panel for a competition or a project. Opens by growing out of the clicked card
+// (clip-path from its rect), staggers the content in, and shrinks back into it on close.
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { competitions, projects } from './data'
+import { Icon, Team } from './icons'
+import { scroller } from './motion'
+import { Cover } from './Cover'
+
+const toDate = (s) => {
+  const [d, m] = s.split('/').map(Number)
+  return new Date(2026, m - 1, d)
+}
+// ongoing competitions count up to today (01/12/2026)
+const days = (c) => Math.round(((c.end ? toDate(c.end) : new Date(2026, 11, 1)) - toDate(c.start)) / 86400000) + 1
+
+export default function Detail({ item, onClose, onSwitch, t, tr }) {
+  const root = useRef(), panel = useRef(), closeBtn = useRef()
+  const comp = item.type === 'comp' ? competitions.find((c) => c.id === item.id) : null
+  const proj = item.type === 'proj' ? projects.find((p) => p.id === item.id) : null
+
+  // grow out of the origin rect
+  useLayoutEffect(() => {
+    const r = item.rect, W = innerWidth, H = innerHeight
+    const from = r ? `inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px round 20px)` : 'inset(50% 50% 50% 50% round 20px)'
+    const ctx = gsap.context(() => {
+      gsap.timeline()
+        .fromTo('.dt-backdrop', { opacity: 0 }, { opacity: 1, duration: 0.4 })
+        .fromTo(panel.current, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.7, ease: 'expo.inOut' }, 0)
+        .from('.dt-anim', { y: 40, opacity: 0, stagger: 0.06, duration: 0.6, ease: 'power3.out' }, 0.45)
+        .fromTo('.dt-fill', { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'expo.out' }, 0.6)
+        .from('.dt-pip.on', { scale: 0, stagger: 0.15, duration: 0.5, ease: 'back.out(3)' }, 0.7)
+    }, root)
+    return () => ctx.revert()
+  }, [item])
+
+  const close = () => {
+    const r = item.rect, W = innerWidth, H = innerHeight
+    gsap.timeline({ onComplete: onClose })
+      .to(root.current.querySelectorAll('.dt-anim'), { opacity: 0, y: -20, stagger: 0.02, duration: 0.2 })
+      .to(panel.current, { clipPath: r ? `inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px round 20px)` : 'inset(50% 50% 50% 50% round 20px)', duration: 0.55, ease: 'expo.inOut' }, 0.1)
+      .to(root.current.querySelector('.dt-backdrop'), { opacity: 0, duration: 0.3 }, '-=0.25')
+  }
+  const closeRef = useRef(close)
+  closeRef.current = close
+
+  useEffect(() => {
+    scroller.lenis?.stop()
+    const prev = document.activeElement
+    closeBtn.current?.focus()
+    const onKey = (e) => e.key === 'Escape' && closeRef.current()
+    addEventListener('keydown', onKey)
+    return () => {
+      removeEventListener('keydown', onKey)
+      scroller.lenis?.start()
+      prev?.focus?.()
+    }
+  }, [])
+
+  const related = comp?.project && projects.find((p) => p.id === comp.project)
+  const builtFor = proj?.comp && competitions.find((c) => c.id === proj.comp)
+
+  return (
+    <div className="dt" ref={root} role="dialog" aria-modal="true" aria-label={comp ? tr(comp.name) : proj.title}>
+      <div className="dt-backdrop" onClick={close} />
+      <div className="dt-panel" ref={panel}>
+        {/* close sits on the panel, outside the scrolling area, so it never drifts over the title */}
+        <button className="dt-close" ref={closeBtn} onClick={close} aria-label={t.close}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <div className="dt-inner" data-lenis-prevent>
+
+          {comp && (
+            <>
+              <p className="dt-kicker dt-anim">
+                <span className="dt-icon"><Icon name={comp.icon} size={22} /></span>
+                <span className={`chip ${comp.status}`}>{comp.status === 'ongoing' ? <><span className="live" /> {t.live}</> : t.done}</span>
+                <span>{comp.start} – {comp.end ?? t.now}</span>
+              </p>
+              <h2 className="dt-title dt-anim">{tr(comp.name)}</h2>
+              {comp.track && <p className="dt-track dt-anim">{tr(comp.track)}</p>}
+              <div className="dt-meta dt-anim">
+                <span className="glass"><Icon name="users" size={18} /><small>{t.team}</small>{comp.team ? <><b>{comp.team} {t.people}</b><Team n={comp.team} /></> : <b>—</b>}</span>
+                <span className="glass"><Icon name="calendar" size={18} /><small>{t.duration}</small><b>{days(comp)} {t.days}</b></span>
+              </div>
+              <div className="dt-grid">
+                <div className="dt-result glass dt-anim">
+                  <small>{t.result}</small>
+                  <b>{tr(comp.result)}</b>
+                </div>
+                <div className="dt-rounds glass dt-anim">
+                  <small>{t.rounds}</small>
+                  <div className="dt-steps">
+                    <div className="dt-bar"><span className="dt-fill" style={{ width: comp.rounds.length > 1 ? ((comp.reached - 1) / (comp.rounds.length - 1)) * 100 + '%' : '100%' }} /></div>
+                    {comp.rounds.map((r, i) => (
+                      <span key={r} className={`dt-pip${i < comp.reached ? ' on' : ''}${i === comp.reached - 1 ? ' cur' : ''}`}><i />{r}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <p className="dt-desc dt-anim">{tr(comp.desc)}</p>
+              {comp.tags && <ul className="tags dt-anim">{comp.tags.map((x) => <li key={x}>{x}</li>)}</ul>}
+              {related && (
+                <button className="dt-link glass dt-anim" onClick={() => onSwitch({ type: 'proj', id: related.id })}>
+                  <small>{t.related}</small>
+                  <b>{related.title} →</b>
+                </button>
+              )}
+            </>
+          )}
+
+          {proj && (
+            <>
+              <div className="dt-cover dt-anim"><Cover p={proj} /></div>
+              <p className="dt-kicker dt-anim"><span className="chip">{tr(proj.badge)}</span></p>
+              <h2 className="dt-title dt-anim">{proj.title}</h2>
+              <p className="dt-desc dt-anim">{tr(proj.desc)}</p>
+              <h3 className="sub dt-anim">{t.features}</h3>
+              <ul className="dt-features">
+                {tr(proj.features).map((f) => <li key={f} className="dt-anim"><span>✦</span>{f}</li>)}
+              </ul>
+              <h3 className="sub dt-anim">{t.stack}</h3>
+              <ul className="tags dt-anim">{proj.tags.map((x) => <li key={x}>{x}</li>)}</ul>
+              <div className="dt-actions dt-anim">
+                {builtFor && (
+                  <button className="dt-link glass" onClick={() => onSwitch({ type: 'comp', id: builtFor.id })}>
+                    <small>{t.fromComp}</small>
+                    <b>{tr(builtFor.name)} →</b>
+                  </button>
+                )}
+                {[['demo', 'external', 'Demo'], ['repo', 'github', 'Code']].map(([k, icon, label]) =>
+                  proj[k] ? (
+                    <a key={k} className="btn" href={proj[k]} target="_blank" rel="noreferrer"><Icon name={icon} /> {label}</a>
+                  ) : (
+                    <span key={k} className="btn off" title={t.soon}><Icon name={icon} /> {label}</span>
+                  ),
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
