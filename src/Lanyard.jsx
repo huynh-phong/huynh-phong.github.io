@@ -11,11 +11,20 @@ import { profile } from './data'
 extend({ MeshLineGeometry, MeshLineMaterial })
 
 export default function Lanyard() {
+  // stop rendering + physics while the hero is scrolled away: the biggest per-frame cost on the page
+  const box = useRef()
+  const [visible, setVisible] = useState(true)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
+    io.observe(box.current)
+    return () => io.disconnect()
+  }, [])
   return (
-    <div className="lanyard">
-      <Canvas camera={{ position: [0, 0, 30], fov: 14 }} gl={{ alpha: true }} dpr={[1, 1.5]}>
+    <div className="lanyard" ref={box}>
+      {/* smaller fov = bigger badge; phones keep the wider view so it stays in frame */}
+      <Canvas camera={{ position: [0, 0, 30], fov: innerWidth > 900 ? 10 : 12 }} gl={{ alpha: true }} dpr={[1, 1.5]} frameloop={visible ? 'always' : 'never'}>
         <ambientLight intensity={Math.PI} />
-        <Physics gravity={[0, -40, 0]} timeStep={1 / 60}>
+        <Physics gravity={[0, -40, 0]} timeStep={1 / 60} paused={!visible}>
           <Band />
         </Physics>
         <Environment blur={0.75}>

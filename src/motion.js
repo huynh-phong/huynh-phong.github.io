@@ -65,15 +65,20 @@ export function startMotion({ intro = true } = {}) {
 
     // ---------- marquee ----------
     const mq = gsap.to('.marquee-track', { xPercent: -50, repeat: -1, duration: 30, ease: 'none' })
+    let boost = 1, dir = 1
     ScrollTrigger.create({
       onUpdate: (s) => {
-        const boost = 1 + Math.min(Math.abs(s.getVelocity()) / 250, 6)
-        const dir = s.direction === 1 ? 1 : -1
-        gsap.to(mq, { timeScale: boost * dir, duration: 0.2, overwrite: true })
-        gsap.to(mq, { timeScale: dir, duration: 1.2, delay: 0.2 })
-        gsap.to(spin, { timeScale: boost, duration: 0.2, overwrite: true, onComplete: () => gsap.to(spin, { timeScale: 1, duration: 1 }) })
+        boost = Math.max(boost, 1 + Math.min(Math.abs(s.getVelocity()) / 250, 6))
+        dir = s.direction === 1 ? 1 : -1
       },
     })
+    const ease = () => {
+      boost += (1 - boost) * 0.06 // decays back to normal speed
+      mq.timeScale(boost * dir)
+      spin.timeScale(boost)
+    }
+    gsap.ticker.add(ease)
+    cleanups.push(() => gsap.ticker.remove(ease))
 
     // scrubbed enter + exit: blocks fly in near the bottom of the screen, hold, then leave near the top.
     // Durations are in px of scroll so the hold fills exactly the element's pass; works both directions.
@@ -143,11 +148,15 @@ export function startMotion({ intro = true } = {}) {
       const bars = q('.g-bar')
       if (fine && wide) {
         const move = sideways('#season', g)
-        bars.forEach((b) =>
+        gsap.from('.g-axis-fill', { scaleX: 0, ease: 'none', scrollTrigger: { trigger: '#season', start: 'top top', end: () => '+=' + Math.max(1, g.scrollWidth - innerWidth), scrub: true } })
+        bars.forEach((b) => {
+          const up = b.classList.contains('up')
           gsap.timeline({ scrollTrigger: { trigger: b, containerAnimation: move, start: 'left 92%', toggleActions: 'play none none reverse' } })
-            .from(b.querySelector('.g-fill'), { scaleX: 0, duration: 0.9, ease: 'expo.out' })
-            .from(b.querySelectorAll('.g-label, .chip'), { y: 16, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, '-=0.6'),
-        )
+            .from(b.querySelector('.g-stem'), { scaleY: 0, duration: 0.45, ease: 'power2.out' })
+            .from(b.querySelector('.g-fill'), { scaleX: 0, duration: 0.9, ease: 'expo.out' }, '-=0.1')
+            .from(b.querySelectorAll('.g-label, .chip'), { y: up ? 24 : -24, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, '-=0.7')
+            .from(b.querySelector('.g-flag'), { scale: 0, rotate: -40, duration: 0.6, ease: 'back.out(3)' }, '-=0.3')
+        })
         gsap.from('.g-today', { scaleY: 0, transformOrigin: 'top', ease: 'none', scrollTrigger: { trigger: '.g-today', containerAnimation: move, start: 'left 95%', end: 'left 60%', scrub: true } })
       } else {
         // narrow: start the swipeable timeline at the first competition, not the empty start of September

@@ -228,17 +228,23 @@ a.social[style*="#0a66c2"]:hover, a.social[style*="#1877f2"]:hover, a.social[sty
 
 /* ---------- season: timeline drawn to scale ---------- */
 .season { overflow: hidden; }
+#season { padding-top: 100px; }
 .tl-hint { font: .8rem var(--mono); color: var(--muted); margin-top: -36px; margin-bottom: 18px; }
 .tl-hint span { color: var(--lantern); }
 .g-viewport { position: relative; }
 .g { position: relative; }
-.g-month { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
-.g-month span { position: absolute; top: 0; left: 10px; font: 900 1.6rem/1 var(--font); letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1px var(--muted); }
-.g-tick { position: absolute; top: 40px; bottom: 0; border-left: 1px dashed rgba(255, 220, 160, .06); }
-.g-today { position: absolute; top: 30px; bottom: -10px; width: 2px; margin-left: -1px; background: var(--son); box-shadow: 0 0 12px var(--son); z-index: 2; }
+.g-month { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(255, 220, 160, .07); }
+/* month names sit on the axis like stations */
+.g-month span { position: absolute; top: var(--axis); left: 0; translate: -50% -50%; z-index: 2; padding: 4px 12px; border-radius: 999px;
+  font: 800 .78rem var(--mono); letter-spacing: .14em; color: var(--lantern); background: var(--ink); border: 1px solid rgba(255, 176, 32, .4); }
+.g-axis { position: absolute; left: 0; right: 0; top: var(--axis); height: 4px; translate: 0 -50%; border-radius: 4px; background: rgba(255, 220, 160, .1); }
+.g-axis-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; transform-origin: left;
+  background: linear-gradient(90deg, #8a5a2b, var(--lantern) 80%, var(--son)); box-shadow: 0 0 14px rgba(255, 176, 32, .55); }
+.g-tick { position: absolute; top: -4px; width: 2px; height: 12px; border-radius: 2px; background: rgba(255, 220, 160, .22); }
+.g-today { position: absolute; top: 30px; bottom: 10px; width: 2px; margin-left: -1px; background: var(--son); box-shadow: 0 0 12px var(--son); z-index: 3; }
 .g-today span { position: absolute; top: -26px; left: 50%; translate: -50% 0; white-space: nowrap; font: 700 .7rem var(--mono); padding: 3px 9px;
   border-radius: 999px; background: var(--son); color: var(--paper); }
-.g-bar { position: absolute; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 6px 12px; padding: 0; z-index: 1; }
+.g-bar { position: absolute; display: grid; grid-template-columns: max-content 1fr; justify-content: start; align-items: center; gap: 6px 12px; padding: 0; z-index: 1; }
 .g-track { grid-column: 1 / -1; position: relative; display: block; width: var(--w); height: 16px; border-radius: 999px; background: rgba(255, 220, 160, .06); }
 .g-fill { position: absolute; inset: 0; border-radius: inherit; transform-origin: left;
   background: linear-gradient(90deg, #8a5a2b, var(--lantern)); box-shadow: 0 6px 20px -6px rgba(255, 176, 32, .6); transition: filter .3s; }
@@ -259,6 +265,17 @@ a.social[style*="#0a66c2"]:hover, a.social[style*="#1877f2"]:hover, a.social[sty
 .g-label strong { font-size: 1rem; white-space: nowrap; transition: color .3s; }
 .g-label small { font: .7rem var(--mono); color: var(--muted); white-space: nowrap; }
 .g-bar .chip { align-self: start; justify-self: start; }
+/* above the axis: label on top, bar nearest the axis; below: the other way round */
+.g-bar.up .g-track { order: 1; }
+.g-bar.up.done.short { row-gap: 28px; } /* room for the finish flag under a label that runs past the bar */
+.g-stem { position: absolute; left: 0; width: 2px; height: var(--stem); background: linear-gradient(rgba(255, 176, 32, .7), rgba(255, 176, 32, .15)); transform-origin: top; }
+.up .g-stem { top: 100%; background: linear-gradient(rgba(255, 176, 32, .15), rgba(255, 176, 32, .7)); transform-origin: bottom; }
+.down .g-stem { bottom: 100%; }
+/* dot where the stem meets the axis */
+.g-stem::after { content: ''; position: absolute; left: 50%; width: 12px; height: 12px; translate: -50% 0; border-radius: 50%; background: var(--ink); border: 3px solid var(--lantern); }
+.up .g-stem::after { bottom: -6px; } .down .g-stem::after { top: -6px; }
+.ongoing .g-stem::after { border-color: var(--son); }
+.g-bar:hover .g-stem::after { background: var(--lantern); }
 .g-bar:hover .g-fill { filter: brightness(1.25); }
 .g-bar:hover strong { color: var(--lantern); }
 .g-bar:hover .g-track { outline: 2px solid rgba(255, 176, 32, .5); outline-offset: 3px; }
@@ -380,7 +397,8 @@ a.social[style*="#0a66c2"]:hover, a.social[style*="#1877f2"]:hover, a.social[sty
 .reach-row.off .reach-arrow { opacity: .35; }
 
 .ticket-wrap { perspective: 1200px; }
-.ticket { display: grid; grid-template-columns: 1fr 112px; color: var(--ink); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .55)); }
+.ticket { display: grid; grid-template-columns: 1fr 112px; color: var(--ink); }
+.ticket-main, .ticket-stub { box-shadow: 0 40px 60px -20px rgba(0, 0, 0, .6); }
 .ticket-main { position: relative; overflow: hidden; padding: 26px 28px; border-radius: 24px 6px 6px 24px;
   background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, .35), transparent 45%), linear-gradient(135deg, #ffd27a, var(--lantern) 55%, #f08c2a); }
 .ticket-main::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;

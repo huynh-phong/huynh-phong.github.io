@@ -2,17 +2,11 @@
 // (clip-path from its rect), staggers the content in, and shrinks back into it on close.
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { competitions, projects } from './data'
+import { competitions, daysOf, projects } from './data'
 import { Icon, Team } from './icons'
 import { scroller } from './motion'
 import { Cover } from './Cover'
 
-const toDate = (s) => {
-  const [d, m] = s.split('/').map(Number)
-  return new Date(2026, m - 1, d)
-}
-// ongoing competitions count up to today (01/12/2026)
-const days = (c) => Math.round(((c.end ? toDate(c.end) : new Date(2026, 11, 1)) - toDate(c.start)) / 86400000) + 1
 
 export default function Detail({ item, onClose, onSwitch, t, tr }) {
   const root = useRef(), panel = useRef(), closeBtn = useRef()
@@ -81,7 +75,7 @@ export default function Detail({ item, onClose, onSwitch, t, tr }) {
               {comp.track && <p className="dt-track dt-anim">{tr(comp.track)}</p>}
               <div className="dt-meta dt-anim">
                 <span className="glass"><Icon name="users" size={18} /><small>{t.team}</small>{comp.team ? <><b>{comp.team} {t.people}</b><Team n={comp.team} /></> : <b>—</b>}</span>
-                <span className="glass"><Icon name="calendar" size={18} /><small>{t.duration}</small><b>{days(comp)} {t.days}</b></span>
+                <span className="glass"><Icon name="calendar" size={18} /><small>{t.duration}</small><b>{daysOf(comp)} {t.days}</b></span>
               </div>
               <div className="dt-grid">
                 <div className="dt-result glass dt-anim">
