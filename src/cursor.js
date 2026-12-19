@@ -2,7 +2,7 @@
 // comet trail on a full-screen canvas, spark bursts on click, and press/ripple on buttons.
 import gsap from 'gsap'
 
-const PRESSABLE = '.btn, .social, .lang, .project, .mail, .scroll-cue, .tl-card, .dt-link, .dt-close, .stat, .reach-row, .stub-btn'
+const PRESSABLE = '.btn, .social, .lang, .project, .mail, .scroll-cue, .tl-card, .dt-link, .dt-close, .stat, .reach-row, .stub-btn, .dt-nav button'
 
 export function startCursor() {
   const cleanups = []

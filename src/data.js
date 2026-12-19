@@ -46,6 +46,9 @@ export const profile = {
 // Mùa giải: sắp theo ngày bắt đầu. rounds = các vòng của cuộc thi, reached = số vòng đã vào (tính từ 1).
 // status: 'ongoing' | 'done'. project = id dự án liên quan (bấm để mở dự án).
 // TODO(Phong): kiểm tra lại số vòng & mô tả cho đúng thực tế.
+// Tuỳ chọn cho khung chi tiết (thiếu mục nào thì hiện "Đang cập nhật"):
+//   org, teams (số đội), rank ('2/120'), cover / gallery (ảnh trong public/), problem, solution, impact, lesson,
+//   stages: [{ name, date, did, result }], members: [{ name, role, me: true }], slides, video, post (link).
 export const competitions = [
   {
     id: 'aisc', team: 2, icon: 'bulb', name: "AISC'26", track: 'Digital Business Ideas', start: '15/09', end: '17/12', month: 'SEP',
@@ -206,6 +209,9 @@ export const ui = {
     facts: ['Born', 'Hometown', 'Based in', 'School'],
     coursework: 'Relevant coursework',
     live: 'Live', done: 'Finished', tapHint: 'Bars are drawn to scale — click one for details', railHint: 'Scroll to browse, the centre project expands — click for everything', today: 'TODAY', days: 'days', team: 'Team', people: 'people', duration: 'Duration', solo: 'Team size not set',
+    dt: { org: 'Organizer', teams: 'Teams', rank: 'Rank', journey: 'Journey', story: 'Challenge & solution', problem: 'Problem', solution: 'Our solution', impact: 'Impact',
+      lesson: 'Takeaway', team: 'Team & roles', you: 'You', mate: 'Teammate', skills: 'Skills used', links: 'Links', slides: 'Slides', video: 'Demo video', post: 'Results post',
+      gallery: 'Gallery', photo1: 'Team photo', photo2: 'On stage', photo3: 'Certificate', prev: 'Previous', next: 'Next', pending: 'Coming soon', notReached: 'Not reached' },
     ticket: { title: 'NEXT ROUND PASS', from: 'From', to: 'To', toVal: 'Your team', seat: 'Seat', seatVal: 'Intern · Teammate', status: 'Status', statusVal: 'Open', local: 'Local time', no: 'Pass no.' },
     available: 'Open to internships & competition teams', reach: 'Reach me', dragHint: 'scroll / swipe',
     rounds: 'Rounds', period: 'Period', result: 'Result', related: 'Related project', features: 'Highlights', stack: 'Stack', fromComp: 'Built for', close: 'Close', open: 'Details', now: 'now', nowDoing: 'Now', nowList: ['Competing in 2 contests', "Runner-up at AISC'26 with CircuitCraft 3D", 'Learning digital logic & IoT'], sayHi: 'Say hi',
@@ -227,6 +233,9 @@ export const ui = {
     facts: ['Sinh', 'Quê', 'Sống', 'Trường'],
     coursework: 'Môn học liên quan',
     live: 'Đang thi', done: 'Đã xong', tapHint: 'Độ dài thanh đúng theo thời gian thi — bấm để xem chi tiết', railHint: 'Lăn chuột để lướt, dự án ở giữa sẽ phình to — bấm để xem đầy đủ', today: 'HÔM NAY', days: 'ngày', team: 'Đội', people: 'người', duration: 'Thời lượng', solo: 'Chưa ghi số người',
+    dt: { org: 'Đơn vị tổ chức', teams: 'Số đội', rank: 'Thứ hạng', journey: 'Hành trình', story: 'Đề bài & giải pháp', problem: 'Vấn đề', solution: 'Giải pháp', impact: 'Kết quả nổi bật',
+      lesson: 'Bài học', team: 'Đội & vai trò', you: 'Bạn', mate: 'Đồng đội', skills: 'Kỹ năng', links: 'Liên kết', slides: 'Slide', video: 'Video demo', post: 'Bài công bố',
+      gallery: 'Tư liệu', photo1: 'Ảnh đội', photo2: 'Trên sân khấu', photo3: 'Giấy chứng nhận', prev: 'Trước', next: 'Tiếp', pending: 'Đang cập nhật', notReached: 'Chưa tới' },
     ticket: { title: 'VÉ VÀO VÒNG SAU', from: 'Từ', to: 'Đến', toVal: 'Đội của bạn', seat: 'Vị trí', seatVal: 'Intern · Đồng đội', status: 'Trạng thái', statusVal: 'Sẵn sàng', local: 'Giờ địa phương', no: 'Số vé' },
     available: 'Sẵn sàng cho thực tập & đội thi', reach: 'Liên lạc', dragHint: 'cuộn / vuốt',
     rounds: 'Các vòng', period: 'Thời gian', result: 'Kết quả', related: 'Dự án liên quan', features: 'Điểm nổi bật', stack: 'Công nghệ', fromComp: 'Làm cho', close: 'Đóng', open: 'Chi tiết', now: 'nay', nowDoing: 'Hiện tại', nowList: ['Đang thi 2 cuộc thi', "Á quân AISC'26 với CircuitCraft 3D", 'Học thiết kế luận lý số & IoT'], sayHi: 'Chào mình',

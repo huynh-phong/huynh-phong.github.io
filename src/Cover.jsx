@@ -13,7 +13,7 @@ const accents = {
 export function Cover({ p }) {
   if (p.image) return <img className="cover" src={p.image} alt={p.title} loading="lazy" />
   const [a, b] = accents[p.id] || ['#ffb020', '#e4572e']
-  const mono = p.title.split(' ').map((w) => w[0]).join('').slice(0, 2)
+  const mono = p.mono || p.title.split(' ').map((w) => w[0]).join('').slice(0, 2)
   return (
     <div className="cover cover-art" style={{ '--a': a, '--b': b }} aria-hidden="true">
       <span className="cover-blob" />
