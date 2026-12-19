@@ -50,7 +50,7 @@ const fmt = (d) => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth(
 export default function Season({ t, tr, onOpen }) {
   return (
     <div className="g-viewport">
-      <div className="g" style={{ width: width + 120, height: HEIGHT, '--axis': AXIS + 'px' }}>
+      <div className="g" style={{ width: width + 240, height: HEIGHT, '--axis': AXIS + 'px' }}>
         {months.map((mo) => (
           <div key={mo.m} className="g-month" style={{ left: mo.left }}>
             <span>{mo.label}</span>
@@ -74,14 +74,17 @@ export default function Season({ t, tr, onOpen }) {
           return (
             <button
               key={c.id}
-              className={`g-bar ${side} ${c.status}${w < 380 ? ' short' : ''}`}
+              className={`g-bar ${side} ${c.status}${w < 380 ? ' short' : ''}${c.podium ? ` podium p${c.podium}` : ''}`}
               style={{ left, ...pos, '--w': w + 'px', '--stem': stem + 'px' }}
               onClick={(e) => onOpen(c.id, e.currentTarget.querySelector('.g-track').getBoundingClientRect())}
             >
               <span className="g-track">
                 <span className="g-stem" aria-hidden="true" />
                 <span className="g-fill" />
-                {c.status === 'done' && (
+                {c.podium ? (
+                  // podium finish: a medal hangs at the finish line instead of the flag
+                  <span className={`g-medal p${c.podium}`} aria-hidden="true"><Icon name="trophy" size={16} /><b>{c.podium}</b></span>
+                ) : c.status === 'done' && (
                   // finished: a little checkered flag waves at the finish line
                   <span className="g-flag" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="24" height="24">

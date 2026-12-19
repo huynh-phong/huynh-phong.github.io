@@ -24,8 +24,8 @@ export const profile = {
       vi: 'Mình là Phong, sinh viên năm 2 ngành Kỹ thuật Máy tính tại UIT, quê Quảng Nam và đang sống ở TP.HCM.',
     },
     {
-      en: "I work across the stack — from digital logic, IoT and computer architecture to 3D web apps with AI — and I test them where it counts: competitions. This season I entered 9 of them, and I'm currently in the final of UIT AISC'26.",
-      vi: "Mình làm xuyên suốt từ thiết kế luận lý số, IoT, kiến trúc máy tính đến web app 3D có AI — và đem chúng ra thử lửa ở các cuộc thi. Mùa này mình tham gia 9 cuộc thi và đang có mặt ở chung kết UIT AISC'26.",
+      en: "I work across the stack — from digital logic, IoT and computer architecture to 3D web apps with AI — and I test them where it counts: competitions. This season I entered 6 of them and took runner-up at AISC'26.",
+      vi: "Mình làm xuyên suốt từ thiết kế luận lý số, IoT, kiến trúc máy tính đến web app 3D có AI — và đem chúng ra thử lửa ở các cuộc thi. Mùa này mình tham gia 6 cuộc thi và giành Á quân AISC'26.",
     },
   ],
   skills: ['TypeScript', 'React', 'Next.js', 'Three.js / R3F', 'Supabase / PostgreSQL', 'Gemini API', 'Docker', 'C / C++', 'Arduino / ESP32', 'IoT', 'Digital Logic Design'],
@@ -48,21 +48,13 @@ export const profile = {
 // TODO(Phong): kiểm tra lại số vòng & mô tả cho đúng thực tế.
 export const competitions = [
   {
-    id: 'aisc', team: 2, icon: 'bulb', name: "UIT AISC'26", track: 'Digital Business Ideas', start: '15/09', end: null, month: 'SEP',
-    status: 'ongoing', result: { en: 'Final', vi: 'Chung kết' }, rounds: ['R1', 'R2', 'Final'], reached: 3, project: 'circuitcraft',
+    id: 'aisc', team: 2, icon: 'bulb', name: "AISC'26", track: 'Digital Business Ideas', start: '15/09', end: '17/12', month: 'SEP',
+    // podium: 1 | 2 | 3 -> medal decoration on the timeline and in the detail panel
+    status: 'done', podium: 2, result: { en: 'Runner-up', vi: 'Á quân' }, rounds: ['R1', 'R2', 'Final'], reached: 3, project: 'circuitcraft',
     desc: {
-      en: 'Pitched CircuitCraft 3D — a 3D circuit learning & simulation platform with an AI assistant — as a digital business idea. Now competing in the final round.',
-      vi: 'Mang CircuitCraft 3D — nền tảng học & mô phỏng mạch 3D có trợ lý AI — vào bảng ý tưởng kinh doanh số. Đang thi vòng chung kết.',
+      en: 'Pitched CircuitCraft 3D — a 3D circuit learning & simulation platform with an AI assistant — as a digital business idea, and took runner-up in the final on 17/12.',
+      vi: 'Mang CircuitCraft 3D — nền tảng học & mô phỏng mạch 3D có trợ lý AI — vào bảng ý tưởng kinh doanh số và giành Á quân ở chung kết ngày 17/12.',
     },
-  },
-  {
-    id: 'racing', team: 4, icon: 'car', name: 'UIT Racing Car 2026', track: { en: 'Professional track', vi: 'Bảng Chuyên nghiệp' }, start: '22/09', end: '03/10', month: 'SEP',
-    status: 'done', result: { en: 'Round 1', vi: 'Dừng ở Round 1' }, rounds: ['R1', 'R2', 'Final'], reached: 1,
-    desc: {
-      en: 'Wrote a self-driving controller for a simulated race car: computer-vision lane tracking, intersection handling, path planner and PID steering, in Python on Docker.',
-      vi: 'Viết bộ điều khiển xe tự hành trong simulator: bám làn bằng thị giác máy tính, xử lý giao lộ, planner và lái PID, chạy Python trên Docker.',
-    },
-    tags: ['Python', 'OpenCV', 'PID', 'Docker'],
   },
   {
     id: 'ueh', team: 3, icon: 'cart', name: 'Business Challenge 2026', track: 'E-commerce', start: '23/09', end: '11/10', month: 'SEP',
@@ -94,16 +86,6 @@ export const competitions = [
     },
   },
   {
-    id: 'svthm', team: 4, icon: 'star', name: { en: 'New-Generation Student 2026', vi: 'Sinh viên Thế hệ mới 2026' }, track: 'Online', start: '24/11', end: '30/11', month: 'NOV',
-    status: 'done', result: 'Top 100', rounds: ['Online'], reached: 1,
-    desc: { en: 'Online round of the national New-Generation Student contest. Finished in the Top 100.', vi: 'Vòng online cuộc thi Sinh viên Thế hệ mới. Kết thúc trong Top 100.' },
-  },
-  {
-    id: 'momo', team: 2, icon: 'wallet', name: 'MoMo Tech Contest 2026', start: '25/11', end: '08/12', month: 'NOV',
-    status: 'done', result: { en: 'Round 1', vi: 'Dừng ở Round 1' }, rounds: ['R1', 'R2', 'Final'], reached: 1,
-    desc: { en: 'Fintech tech contest by MoMo. Went out in round 1 on 08/12 — lessons banked for next season.', vi: 'Cuộc thi công nghệ của MoMo. Dừng chân ở vòng 1 ngày 08/12 — rút kinh nghiệm cho mùa sau.' },
-  },
-  {
     id: 'gentea', team: 3, icon: 'leaf', name: 'GENTEA 2026', start: '26/11', end: null, month: 'NOV',
     status: 'ongoing', result: { en: 'Round 1', vi: 'Vòng 1' }, rounds: ['R1', 'R2', 'Final'], reached: 1,
     desc: { en: 'Competing in round 1.', vi: 'Đang thi vòng 1.' },
@@ -114,7 +96,7 @@ export const competitions = [
 export const projects = [
   {
     id: 'circuitcraft', title: 'CircuitCraft 3D', comp: 'aisc', size: 'xl',
-    badge: { en: "UIT AISC'26 · Final", vi: "UIT AISC'26 · Chung kết" },
+    badge: { en: "AISC'26 · Runner-up", vi: "AISC'26 · Á quân" },
     desc: {
       en: 'A 3D platform to learn, design and simulate electronic circuits, with a Gemini-powered AI assistant and an interactive Minibot.',
       vi: 'Nền tảng học, thiết kế và mô phỏng mạch điện 3D trực quan, có trợ lý AI (Gemini) và Minibot tương tác.',
@@ -226,7 +208,7 @@ export const ui = {
     live: 'Live', done: 'Finished', tapHint: 'Bars are drawn to scale — click one for details', railHint: 'Scroll to browse, the centre project expands — click for everything', today: 'TODAY', days: 'days', team: 'Team', people: 'people', duration: 'Duration', solo: 'Team size not set',
     ticket: { title: 'NEXT ROUND PASS', from: 'From', to: 'To', toVal: 'Your team', seat: 'Seat', seatVal: 'Intern · Teammate', status: 'Status', statusVal: 'Open', local: 'Local time', no: 'Pass no.' },
     available: 'Open to internships & competition teams', reach: 'Reach me', dragHint: 'scroll / swipe',
-    rounds: 'Rounds', period: 'Period', result: 'Result', related: 'Related project', features: 'Highlights', stack: 'Stack', fromComp: 'Built for', close: 'Close', open: 'Details', now: 'now', nowDoing: 'Now', nowList: ['Competing in 3 contests', 'Building CircuitCraft 3D for the AISC final', 'Learning digital logic & IoT'], sayHi: 'Say hi',
+    rounds: 'Rounds', period: 'Period', result: 'Result', related: 'Related project', features: 'Highlights', stack: 'Stack', fromComp: 'Built for', close: 'Close', open: 'Details', now: 'now', nowDoing: 'Now', nowList: ['Competing in 2 contests', "Runner-up at AISC'26 with CircuitCraft 3D", 'Learning digital logic & IoT'], sayHi: 'Say hi',
     contactBig: 'Ready for the next round?',
     contactLead: 'Need a teammate for your next competition, or an intern who loves to grind? Say hi.',
     soon: 'link coming soon',
@@ -247,7 +229,7 @@ export const ui = {
     live: 'Đang thi', done: 'Đã xong', tapHint: 'Độ dài thanh đúng theo thời gian thi — bấm để xem chi tiết', railHint: 'Lăn chuột để lướt, dự án ở giữa sẽ phình to — bấm để xem đầy đủ', today: 'HÔM NAY', days: 'ngày', team: 'Đội', people: 'người', duration: 'Thời lượng', solo: 'Chưa ghi số người',
     ticket: { title: 'VÉ VÀO VÒNG SAU', from: 'Từ', to: 'Đến', toVal: 'Đội của bạn', seat: 'Vị trí', seatVal: 'Intern · Đồng đội', status: 'Trạng thái', statusVal: 'Sẵn sàng', local: 'Giờ địa phương', no: 'Số vé' },
     available: 'Sẵn sàng cho thực tập & đội thi', reach: 'Liên lạc', dragHint: 'cuộn / vuốt',
-    rounds: 'Các vòng', period: 'Thời gian', result: 'Kết quả', related: 'Dự án liên quan', features: 'Điểm nổi bật', stack: 'Công nghệ', fromComp: 'Làm cho', close: 'Đóng', open: 'Chi tiết', now: 'nay', nowDoing: 'Hiện tại', nowList: ['Đang thi 3 cuộc thi', 'Hoàn thiện CircuitCraft 3D cho chung kết AISC', 'Học thiết kế luận lý số & IoT'], sayHi: 'Chào mình',
+    rounds: 'Các vòng', period: 'Thời gian', result: 'Kết quả', related: 'Dự án liên quan', features: 'Điểm nổi bật', stack: 'Công nghệ', fromComp: 'Làm cho', close: 'Đóng', open: 'Chi tiết', now: 'nay', nowDoing: 'Hiện tại', nowList: ['Đang thi 2 cuộc thi', "Á quân AISC'26 với CircuitCraft 3D", 'Học thiết kế luận lý số & IoT'], sayHi: 'Chào mình',
     contactBig: 'Cùng vào vòng tiếp theo?',
     contactLead: 'Cần một đồng đội cho cuộc thi tới, hay một intern chịu cày? Nhắn mình nhé.',
     soon: 'sắp có link',

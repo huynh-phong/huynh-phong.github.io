@@ -78,7 +78,8 @@ export default function Detail({ item, onClose, onSwitch, t, tr }) {
                 <span className="glass"><Icon name="calendar" size={18} /><small>{t.duration}</small><b>{daysOf(comp)} {t.days}</b></span>
               </div>
               <div className="dt-grid">
-                <div className="dt-result glass dt-anim">
+                <div className={`dt-result glass dt-anim${comp.podium ? ` podium p${comp.podium}` : ''}`}>
+                  {comp.podium && <span className="dt-medal"><Icon name="trophy" size={24} /></span>}
                   <small>{t.result}</small>
                   <b>{tr(comp.result)}</b>
                 </div>

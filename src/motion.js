@@ -155,7 +155,7 @@ export function startMotion({ intro = true } = {}) {
             .from(b.querySelector('.g-stem'), { scaleY: 0, duration: 0.45, ease: 'power2.out' })
             .from(b.querySelector('.g-fill'), { scaleX: 0, duration: 0.9, ease: 'expo.out' }, '-=0.1')
             .from(b.querySelectorAll('.g-label, .chip'), { y: up ? 24 : -24, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, '-=0.7')
-            .from(b.querySelector('.g-flag'), { scale: 0, rotate: -40, duration: 0.6, ease: 'back.out(3)' }, '-=0.3')
+            .from(b.querySelector('.g-flag, .g-medal'), { scale: 0, rotate: -40, duration: 0.6, ease: 'back.out(3)' }, '-=0.3')
         })
         gsap.from('.g-today', { scaleY: 0, transformOrigin: 'top', ease: 'none', scrollTrigger: { trigger: '.g-today', containerAnimation: move, start: 'left 95%', end: 'left 60%', scrub: true } })
       } else {

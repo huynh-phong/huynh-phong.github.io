@@ -245,7 +245,7 @@ export default function App() {
         {[
           [competitions.length, '', t.stats[0], 'trophy'],
           [ongoing.length, '', t.stats[1], 'clock'],
-          [10, 'Top ', t.stats[2], 'star'],
+          [2, 'Top ', t.stats[2], 'trophy'],
           [projects.length, '', t.stats[3], 'rocket'],
         ].map(([n, pre, label, icon]) => (
           // wrapper takes the scroll flip, the card keeps the hover tilt
